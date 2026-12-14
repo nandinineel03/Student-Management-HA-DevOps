@@ -13,7 +13,6 @@ pipeline {
                 sh '''
                     python3 -m venv .venv
                     .venv/bin/pip install -r app/requirements.txt
-                    .venv/bin/pip install pytest
                     PYTHONPATH=. .venv/bin/pytest -v
                 '''
             }
@@ -21,13 +20,16 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                sh 'docker-compose build'
+                sh 'docker-compose -f docker-compose.jenkins.yml build'
             }
         }
 
         stage('Deploy Application') {
             steps {
-                sh 'docker-compose up -d'
+                sh '''
+                    mkdir -p data
+                    docker-compose -f docker-compose.jenkins.yml up -d
+                '''
             }
         }
     }
