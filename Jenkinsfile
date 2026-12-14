@@ -14,7 +14,7 @@ pipeline {
                     python3 -m venv .venv
                     .venv/bin/pip install -r app/requirements.txt
                     .venv/bin/pip install pytest
-                    PYTHONPATH=app .venv/bin/pytest -v
+                    PYTHONPATH=. .venv/bin/pytest -v
                 '''
             }
         }
