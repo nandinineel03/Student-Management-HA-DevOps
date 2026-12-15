@@ -46,10 +46,23 @@ def delete_student(id):
     return redirect("/")
 
 
-@app.route("/health")
-def health():
-    return {"status": "healthy"}
+@app.route("/edit/<int:id>")
+def edit_student(id):
+    student = Student.query.get_or_404(id)
+    return render_template("edit.html", student=student)
 
+
+@app.route("/update/<int:id>", methods=["POST"])
+def update_student(id):
+    student = Student.query.get_or_404(id)
+
+    student.name = request.form["name"]
+    student.email = request.form["email"]
+    student.course = request.form["course"]
+
+    db.session.commit()
+
+    return redirect("/")
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=False)
