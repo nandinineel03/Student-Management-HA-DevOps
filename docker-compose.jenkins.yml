@@ -7,3 +7,6 @@ services:
     volumes:
       - ./data:/app/instance
     restart: unless-stopped
+    env_file:
+      - /etc/student-management.env
+
